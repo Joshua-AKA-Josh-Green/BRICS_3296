@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-us">
+    <body>
+        <h1>Welcome to BRICS</h1>
+        <form>
+            <label for="name">Product name</label><br>
+            <input type="text" id="name"><br>
+            <label for="quantity">Product quantity</label><br>
+            <input type="text" id="quantity"><br>
+        </form>
+        <button type="button" onClick="addProduct()">Add product</button><br>
+        <button type="button" onClick="removeProduct(name, quantity)">Remove product</button>
+        
+        <script>
+            const products = new Map([
+                ["Steel beam", 40000000],
+                ["Apple", 42]
+            ]);
+
+            function addProduct() {
+                const name = document.getElementById("name").value;
+                const quantity = document.getElementById("quantity").value;
+
+                if (products.get(name) == undefined) {
+                    window.alert("Error: no such product");
+                    return;
+                }
+                if (!(quantity instanceof number) || quantity < 1) {
+                    window.alert("Error: enter a reasonable quantity");
+                    return;
+                }
+                products.set(name, products.get(name) + quantity);
+            }
+            
+            function removeProduct(name, quantity) {
+                if (products.get(name) == undefined) {
+                    window.alert("Error: no such product");
+                    return;
+                }
+                if (!Number.isInteger(quantity) || quantity < 1) {
+                    window.alert("Error: enter a reasonable quantity");
+                    return;
+                }
+                if (quantity > products.get(name)) {
+                    window.alert("Error: more product being removed than is currently on hand");
+                }
+                products.set(name, products.get(name) - quantity);
+            }
+        </script>
+    </body>
+</html>
